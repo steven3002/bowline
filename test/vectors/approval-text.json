@@ -1,0 +1,78 @@
+{
+  "chainId": "9800",
+  "vectors": [
+    {
+      "name": "mixed-case address and uint256 and bytes32",
+      "appVersion": "myapp/v1",
+      "action": "attest",
+      "fields": [
+        { "kind": "address", "value": "0xabCDeF0123456789AbcdEf0123456789aBCDEF01" },
+        { "kind": "uint256", "value": "42" },
+        { "kind": "bytes32", "value": "0x0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" },
+        { "kind": "uint256", "value": "1795990000" }
+      ],
+      "expected": "myapp/v1|attest|9800|0xabcdef0123456789abcdef0123456789abcdef01|42|0x0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|1795990000"
+    },
+    {
+      "name": "zero address, zero uint256, zero bytes32",
+      "appVersion": "verified/v1",
+      "action": "claim",
+      "fields": [
+        { "kind": "address", "value": "0x0000000000000000000000000000000000000000" },
+        { "kind": "uint256", "value": "0" },
+        { "kind": "bytes32", "value": "0x0000000000000000000000000000000000000000000000000000000000000000" }
+      ],
+      "expected": "verified/v1|claim|9800|0x0000000000000000000000000000000000000000|0|0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "max uint256 and max bytes32",
+      "appVersion": "otherapp/v1",
+      "action": "poll-vote",
+      "fields": [
+        { "kind": "uint256", "value": "115792089237316195423570985008687907853269984665640564039457584007913129639935" },
+        { "kind": "bytes32", "value": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff" }
+      ],
+      "expected": "otherapp/v1|poll-vote|9800|115792089237316195423570985008687907853269984665640564039457584007913129639935|0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    {
+      "name": "non-ASCII UTF-8 string field",
+      "appVersion": "verified/v1",
+      "action": "label",
+      "fields": [
+        { "kind": "string", "value": "café-日本語-✓" },
+        { "kind": "address", "value": "0xdEADbeEF00000000000000000000000000000001" }
+      ],
+      "expected": "verified/v1|label|9800|café-日本語-✓|0xdeadbeef00000000000000000000000000000001"
+    },
+    {
+      "name": "zero extra fields",
+      "appVersion": "app/v1",
+      "action": "ping",
+      "fields": [],
+      "expected": "app/v1|ping|9800"
+    },
+    {
+      "name": "single string field",
+      "appVersion": "app/v1",
+      "action": "confirm",
+      "fields": [
+        { "kind": "string", "value": "nonce-7" }
+      ],
+      "expected": "app/v1|confirm|9800|nonce-7"
+    },
+    {
+      "name": "six mixed fields",
+      "appVersion": "myapp/v1",
+      "action": "publish",
+      "fields": [
+        { "kind": "address", "value": "0x1111111111111111111111111111111111111111" },
+        { "kind": "string", "value": "owner/repo" },
+        { "kind": "bytes32", "value": "0xAbCd0000000000000000000000000000000000000000000000000000000000Ef" },
+        { "kind": "uint256", "value": "1" },
+        { "kind": "uint256", "value": "999999999999" },
+        { "kind": "string", "value": "ok" }
+      ],
+      "expected": "myapp/v1|publish|9800|0x1111111111111111111111111111111111111111|owner/repo|0xabcd0000000000000000000000000000000000000000000000000000000000ef|1|999999999999|ok"
+    }
+  ]
+}

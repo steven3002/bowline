@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist-tests/
+coverage/
+artifacts/
+cache/
+typechain-types/
+*.log
+.DS_Store
+Thumbs.db

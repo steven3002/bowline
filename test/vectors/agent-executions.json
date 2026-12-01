@@ -1,0 +1,504 @@
+{
+  "source": "QoreChain testnet qorechain-diana, https://api-testnet.qore.host/cosmos/tx/v1beta1/txs/{hash}",
+  "owner": "qor1e3my0se88aruduhv0d5hyscvsahg9048vy4yku",
+  "rule": {
+    "perTxUqor": "1000000",
+    "dailyUqor": "2000000",
+    "allowedEvmCalls": [
+      "0x2db815e43d479107e723be424a8cd1f41b88ec70/0x0c11dedd"
+    ]
+  },
+  "executions": [
+    {
+      "id": "within-cap",
+      "label": "B5.1 within the caps: pay(owner) on A, 0.5 QOR",
+      "expectSuccess": true,
+      "txResponse": {
+        "txhash": "F0BC4E99BCD3451B99F2FE1E765866A59B36788F0C7D205C0F5958646618B64F",
+        "height": "11001183",
+        "code": 0,
+        "codespace": "",
+        "raw_log": "",
+        "data": "123D0A332F716F7265636861696E2E61627374726163746163636F756E742E76312E4D73674578656375746545564D526573706F6E73651206080118E8ED01",
+        "events": [
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              }
+            ]
+          },
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "action",
+                "value": "/qorechain.abstractaccount.v1.MsgExecuteEVM"
+              },
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              },
+              {
+                "key": "module",
+                "value": "abstractaccount"
+              },
+              {
+                "key": "msg_index",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedChainReason": ""
+    },
+    {
+      "id": "at-per-tx-cap",
+      "label": "B5.2 exactly at the per-transaction cap (EM1): pay(owner) on A, 1 QOR",
+      "expectSuccess": true,
+      "txResponse": {
+        "txhash": "090A6397871BD637360AF0344FE01F05A0B00ED1360285F49AF57ECAA1DDC095",
+        "height": "11001212",
+        "code": 0,
+        "codespace": "",
+        "raw_log": "",
+        "data": "123D0A332F716F7265636861696E2E61627374726163746163636F756E742E76312E4D73674578656375746545564D526573706F6E73651206080118E8ED01",
+        "events": [
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              }
+            ]
+          },
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "action",
+                "value": "/qorechain.abstractaccount.v1.MsgExecuteEVM"
+              },
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              },
+              {
+                "key": "module",
+                "value": "abstractaccount"
+              },
+              {
+                "key": "msg_index",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedChainReason": ""
+    },
+    {
+      "id": "over-per-tx-cap",
+      "label": "B5.3 over the per-transaction cap (GM3): pay(owner) on A, 1.5 QOR",
+      "expectSuccess": false,
+      "txResponse": {
+        "txhash": "B3DC77CB6E72B75D8FF9B7E2B1CABADD350FB8563C15734E3FAFAEFD3E8EF511",
+        "height": "11001218",
+        "code": 0,
+        "codespace": "",
+        "raw_log": "",
+        "data": "1287010A332F716F7265636861696E2E61627374726163746163636F756E742E76312E4D73674578656375746545564D526573706F6E73651250224E7065722D7478206C696D6974203130303030303075716F722065786365656465642028617474656D707465642031353030303030293A207370656E64696E67206C696D6974206578636565646564",
+        "events": [
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              }
+            ]
+          },
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "action",
+                "value": "/qorechain.abstractaccount.v1.MsgExecuteEVM"
+              },
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              },
+              {
+                "key": "module",
+                "value": "abstractaccount"
+              },
+              {
+                "key": "msg_index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "type": "abstractaccount_execution_failed",
+            "attributes": [
+              {
+                "key": "account",
+                "value": "qor1e3my0se88aruduhv0d5hyscvsahg9048vy4yku"
+              },
+              {
+                "key": "lane",
+                "value": "evm"
+              },
+              {
+                "key": "nonce",
+                "value": "2"
+              },
+              {
+                "key": "reason",
+                "value": "per-tx limit 1000000uqor exceeded (attempted 1500000): spending limit exceeded"
+              },
+              {
+                "key": "msg_index",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedChainReason": "per-tx limit 1000000uqor exceeded (attempted 1500000): spending limit exceeded"
+    },
+    {
+      "id": "over-daily-cap",
+      "label": "B5.4 over the daily cap: pay(owner) on A, 1 QOR (day at 1.5)",
+      "expectSuccess": false,
+      "txResponse": {
+        "txhash": "AF5957127EE5FCFE008085EE1E4E064458CADCCCF8D89C2487DD272DF22D9031",
+        "height": "11001224",
+        "code": 0,
+        "codespace": "",
+        "raw_log": "",
+        "data": "12A6010A332F716F7265636861696E2E61627374726163746163636F756E742E76312E4D73674578656375746545564D526573706F6E7365126F226D6461696C79206C696D6974203230303030303075716F722065786365656465643A207370656E7420313530303030302C2072656D61696E696E67203530303030302C20617474656D7074656420313030303030303A207370656E64696E67206C696D6974206578636565646564",
+        "events": [
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              }
+            ]
+          },
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "action",
+                "value": "/qorechain.abstractaccount.v1.MsgExecuteEVM"
+              },
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              },
+              {
+                "key": "module",
+                "value": "abstractaccount"
+              },
+              {
+                "key": "msg_index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "type": "abstractaccount_execution_failed",
+            "attributes": [
+              {
+                "key": "account",
+                "value": "qor1e3my0se88aruduhv0d5hyscvsahg9048vy4yku"
+              },
+              {
+                "key": "lane",
+                "value": "evm"
+              },
+              {
+                "key": "nonce",
+                "value": "3"
+              },
+              {
+                "key": "reason",
+                "value": "daily limit 2000000uqor exceeded: spent 1500000, remaining 500000, attempted 1000000: spending limit exceeded"
+              },
+              {
+                "key": "msg_index",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedChainReason": "daily limit 2000000uqor exceeded: spent 1500000, remaining 500000, attempted 1000000: spending limit exceeded"
+    },
+    {
+      "id": "refusals-not-counted",
+      "label": "B5.4b do refusals count towards the day? pay(owner) on A, 0.1 QOR (1.6 if they don't)",
+      "expectSuccess": true,
+      "txResponse": {
+        "txhash": "CED57D1A9C401A78B0582FD5624B7571315470A8FA4560430C654574A6DB3888",
+        "height": "11001230",
+        "code": 0,
+        "codespace": "",
+        "raw_log": "",
+        "data": "123D0A332F716F7265636861696E2E61627374726163746163636F756E742E76312E4D73674578656375746545564D526573706F6E73651206080118E8ED01",
+        "events": [
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              }
+            ]
+          },
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "action",
+                "value": "/qorechain.abstractaccount.v1.MsgExecuteEVM"
+              },
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              },
+              {
+                "key": "module",
+                "value": "abstractaccount"
+              },
+              {
+                "key": "msg_index",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedChainReason": ""
+    },
+    {
+      "id": "other-selector",
+      "label": "B5.5 another selector (GM2): other(owner) on A, 0.1 QOR",
+      "expectSuccess": false,
+      "txResponse": {
+        "txhash": "4B8B751379C780ADF0D2D643E1AB1FFE0D5EC3549753A972E4758F469EC8197D",
+        "height": "11001236",
+        "code": 0,
+        "codespace": "",
+        "raw_log": "",
+        "data": "12E8020A332F716F7265636861696E2E61627374726163746163636F756E742E76312E4D73674578656375746545564D526573706F6E736512B00222AD0261206C696E6B6564206B657920776974682061207370656E64696E672072756C65206D61792063616C6C2030783244623831354534334434373931303765373233426534323461386364314634314238386543373020776974682064617461206F6E6C79206966207468652072756C65206C69737473207468652063616C6C20696E20616C6C6F7765645F65766D5F63616C6C7320286F72206C697374732074686520746F6B656E206173202265726332302F3078324462383135453433443437393130376537323342653432346138636431463431423838654337302220666F72206120746F6B656E207472616E73666572206F7220617070726F76616C293A2061757468656E74696361746F72206E6F74207065726D697474656420666F72207468697320616374696F6E",
+        "events": [
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              }
+            ]
+          },
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "action",
+                "value": "/qorechain.abstractaccount.v1.MsgExecuteEVM"
+              },
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              },
+              {
+                "key": "module",
+                "value": "abstractaccount"
+              },
+              {
+                "key": "msg_index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "type": "abstractaccount_execution_failed",
+            "attributes": [
+              {
+                "key": "account",
+                "value": "qor1e3my0se88aruduhv0d5hyscvsahg9048vy4yku"
+              },
+              {
+                "key": "lane",
+                "value": "evm"
+              },
+              {
+                "key": "nonce",
+                "value": "5"
+              },
+              {
+                "key": "reason",
+                "value": "a linked key with a spending rule may call 0x2Db815E43D479107e723Be424a8cd1F41B88eC70 with data only if the rule lists the call in allowed_evm_calls (or lists the token as \"erc20/0x2Db815E43D479107e723Be424a8cd1F41B88eC70\" for a token transfer or approval): authenticator not permitted for this action"
+              },
+              {
+                "key": "msg_index",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedChainReason": "a linked key with a spending rule may call 0x2Db815E43D479107e723Be424a8cd1F41B88eC70 with data only if the rule lists the call in allowed_evm_calls (or lists the token as \"erc20/0x2Db815E43D479107e723Be424a8cd1F41B88eC70\" for a token transfer or approval): authenticator not permitted for this action"
+    },
+    {
+      "id": "other-contract",
+      "label": "B5.6 another contract (GM2): pay(owner) on B, 0.1 QOR",
+      "expectSuccess": false,
+      "txResponse": {
+        "txhash": "379B81A3994460BC220816A3309CE9DBF2F6CE6C25B1C4F55102A5D09DE7B0A0",
+        "height": "11001242",
+        "code": 0,
+        "codespace": "",
+        "raw_log": "",
+        "data": "12E8020A332F716F7265636861696E2E61627374726163746163636F756E742E76312E4D73674578656375746545564D526573706F6E736512B00222AD0261206C696E6B6564206B657920776974682061207370656E64696E672072756C65206D61792063616C6C2030783133656530346362373334364230303444413432653335393365304436373938334634326541343020776974682064617461206F6E6C79206966207468652072756C65206C69737473207468652063616C6C20696E20616C6C6F7765645F65766D5F63616C6C7320286F72206C697374732074686520746F6B656E206173202265726332302F3078313365653034636237333436423030344441343265333539336530443637393833463432654134302220666F72206120746F6B656E207472616E73666572206F7220617070726F76616C293A2061757468656E74696361746F72206E6F74207065726D697474656420666F72207468697320616374696F6E",
+        "events": [
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              }
+            ]
+          },
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "action",
+                "value": "/qorechain.abstractaccount.v1.MsgExecuteEVM"
+              },
+              {
+                "key": "sender",
+                "value": "qor1fd9g6axf64266d58a4cs9frxasaeekefrpwleu"
+              },
+              {
+                "key": "module",
+                "value": "abstractaccount"
+              },
+              {
+                "key": "msg_index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "type": "abstractaccount_execution_failed",
+            "attributes": [
+              {
+                "key": "account",
+                "value": "qor1e3my0se88aruduhv0d5hyscvsahg9048vy4yku"
+              },
+              {
+                "key": "lane",
+                "value": "evm"
+              },
+              {
+                "key": "nonce",
+                "value": "6"
+              },
+              {
+                "key": "reason",
+                "value": "a linked key with a spending rule may call 0x13ee04cb7346B004DA42e3593e0D67983F42eA40 with data only if the rule lists the call in allowed_evm_calls (or lists the token as \"erc20/0x13ee04cb7346B004DA42e3593e0D67983F42eA40\" for a token transfer or approval): authenticator not permitted for this action"
+              },
+              {
+                "key": "msg_index",
+                "value": "0"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedChainReason": "a linked key with a spending rule may call 0x13ee04cb7346B004DA42e3593e0D67983F42eA40 with data only if the rule lists the call in allowed_evm_calls (or lists the token as \"erc20/0x13ee04cb7346B004DA42e3593e0D67983F42eA40\" for a token transfer or approval): authenticator not permitted for this action"
+    }
+  ],
+  "notExecutions": [
+    {
+      "id": "link",
+      "label": "the link transaction itself (no agent execution)",
+      "expectSuccess": null,
+      "txResponse": {
+        "txhash": "9DF5E1D6F562969D17F226C256DA61AF404C3E8225CDE1EFE443D5F1CD52245F",
+        "height": "11001146",
+        "code": 0,
+        "codespace": "",
+        "raw_log": "",
+        "data": "123E0A3C2F716F7265636861696E2E61627374726163746163636F756E742E76312E4D73675570646174655370656E64696E6752756C6573526573706F6E736512400A3E2F716F7265636861696E2E61627374726163746163636F756E742E76312E4D7367526567697374657241757468656E74696361746F72526573706F6E7365",
+        "events": [
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "sender",
+                "value": "qor1e3my0se88aruduhv0d5hyscvsahg9048vy4yku"
+              }
+            ]
+          },
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "action",
+                "value": "/qorechain.abstractaccount.v1.MsgUpdateSpendingRules"
+              },
+              {
+                "key": "sender",
+                "value": "qor1e3my0se88aruduhv0d5hyscvsahg9048vy4yku"
+              },
+              {
+                "key": "module",
+                "value": "abstractaccount"
+              },
+              {
+                "key": "msg_index",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "type": "message",
+            "attributes": [
+              {
+                "key": "action",
+                "value": "/qorechain.abstractaccount.v1.MsgRegisterAuthenticator"
+              },
+              {
+                "key": "sender",
+                "value": "qor1e3my0se88aruduhv0d5hyscvsahg9048vy4yku"
+              },
+              {
+                "key": "module",
+                "value": "abstractaccount"
+              },
+              {
+                "key": "msg_index",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "expectedChainReason": ""
+    }
+  ]
+}
